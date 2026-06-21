@@ -1,0 +1,11 @@
+{
+    "python.analysis.diagnosticSeverity": {
+        "reportGeneralTypeIssues": "none",
+        "reportOptionalMemberAccess": "none",
+        "reportOptionalSubscript": "none"
+    },
+    "python.analysis.ignore": [
+        "**/templates/**/*.html"
+    ]
+}
+

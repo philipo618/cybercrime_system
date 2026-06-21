@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Details - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .detail-card {
+            background: rgba(26, 26, 46, 0.95);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .detail-card .detail-title {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .detail-card .detail-title span {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        body.dark-mode .detail-card .detail-subtitle {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .detail-item {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .detail-item .detail-label {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .detail-item .detail-value {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .btn-secondary-custom {
+            background: #2d2d44;
+            color: #e0e0e0;
+            border-color: #3d3d5a;
+        }
+        
+        body.dark-mode .btn-secondary-custom:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .evidence-preview {
+            background: #2d2d44;
+            border-color: #3d3d5a;
+        }
+        
+        body.dark-mode .evidence-preview .preview-icon {
+            color: #8888aa;
+        }
+        
+        .detail-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dark-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2d3436;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .detail-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 0.3rem;
+        }
+        
+        .detail-title span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .detail-subtitle {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .evidence-preview {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            margin-bottom: 1.5rem;
+        }
+        
+        .evidence-preview .preview-icon {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .evidence-preview .preview-filename {
+            font-weight: 600;
+            color: #2d3436;
+        }
+        
+        .evidence-preview .preview-filesize {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+        
+        .badge-type {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-image { background: #e8f0fe; color: #6c5ce7; }
+        .badge-video { background: #cce5ff; color: #0984e3; }
+        .badge-audio { background: #d4edda; color: #00b894; }
+        .badge-document { background: #f8d7da; color: #e17055; }
+        .badge-screenshot { background: #fff3cd; color: #fdcb6e; }
+        .badge-link { background: #cce5ff; color: #00cec9; }
+        .badge-other { background: #f1f2f6; color: #636e72; }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        
+        .detail-item .detail-label {
+            color: #636e72;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .detail-item .detail-label i {
+            width: 20px;
+            color: #667eea;
+        }
+        
+        .detail-item .detail-value {
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+        
+        .detail-item .detail-value .badge {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+        }
+        
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: #e9ecef;
+            color: #2d3436;
+        }
+        
+        .btn-secondary-custom:hover {
+            color: #2d3436;
+            background: #dde1e6;
+        }
+        
+        .btn-danger-custom {
+            background: #e17055;
+            color: white;
+        }
+        
+        .btn-danger-custom:hover {
+            color: white;
+            background: #d63031;
+        }
+        
+        .btn-success-custom {
+            background: #00b894;
+            color: white;
+        }
+        
+        .btn-success-custom:hover {
+            color: white;
+            background: #00a381;
+        }
+        
+        .btn-download-custom {
+            background: #0984e3;
+            color: white;
+        }
+        
+        .btn-download-custom:hover {
+            color: white;
+            background: #0071c2;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .detail-card { padding: 2rem 1.5rem; }
+            .detail-title { font-size: 1.4rem; }
+            .evidence-preview .preview-icon { font-size: 3.5rem; }
+            .detail-item { flex-direction: column; gap: 0.2rem; }
+            .detail-item .detail-value { text-align: left; }
+            .btn-action { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="detail-card">
+        <button class="dark-toggle" onclick="toggleDarkMode()">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+        
+        <h2 class="detail-title">Evidence <span>Details</span></h2>
+        <p class="detail-subtitle">
+            <i class="fas fa-info-circle me-1"></i> Full information about this evidence file
+        </p>
+        
+        <!-- Evidence Preview -->
+        <div class="evidence-preview">
+            <div class="preview-icon" style="color:{{ evidence.get_file_color }};">
+                <i class="fas {{ evidence.get_file_icon }}"></i>
+            </div>
+            <div class="preview-filename">{{ evidence.title }}</div>
+            <div class="preview-filesize">
+                {{ evidence.get_file_size_display }} • 
+                <span class="badge-type badge-{{ evidence.file_type }}">
+                    {{ evidence.get_file_type_display }}
+                </span>
+            </div>
+        </div>
+        
+        <!-- Evidence Information -->
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-heading"></i> Title</span>
+            <span class="detail-value">{{ evidence.title }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-align-left"></i> Description</span>
+            <span class="detail-value" style="text-align:left;">{{ evidence.description|default:"No description provided" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-tag"></i> File Type</span>
+            <span class="detail-value">
+                <span class="badge-type badge-{{ evidence.file_type }}">
+                    {{ evidence.get_file_type_display }}
+                </span>
+            </span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-file"></i> File Name</span>
+            <span class="detail-value">{{ evidence.file.name|slice:"19:" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-weight-hanging"></i> File Size</span>
+            <span class="detail-value">{{ evidence.get_file_size_display }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-user"></i> Uploaded By</span>
+            <span class="detail-value">{{ evidence.uploaded_by.username }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-clock"></i> Uploaded On</span>
+            <span class="detail-value">{{ evidence.uploaded_at|date:"F d, Y H:i" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-clock"></i> Last Updated</span>
+            <span class="detail-value">{{ evidence.updated_at|date:"F d, Y H:i" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-shield-alt"></i> Verification Status</span>
+            <span class="detail-value">
+                {% if evidence.is_verified %}
+                    <span class="badge bg-success">
+                        <i class="fas fa-check-circle me-1"></i> Verified
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">
+                        <i class="fas fa-clock me-1"></i> Pending
+                    </span>
+                {% endif %}
+            </span>
+        </div>
+        
+        <!-- Linked Items -->
+        <div class="detail-item" style="border-bottom:none;">
+            <span class="detail-label"><i class="fas fa-link"></i> Linked To</span>
+            <span class="detail-value" style="text-align:right;">
+                {% if evidence.complaint %}
+                    <a href="{% url 'complaints:detail' evidence.complaint.pk %}" class="text-decoration-none" style="color:#667eea;">
+                        <i class="fas fa-file-alt me-1"></i> {{ evidence.complaint.tracking_id }}
+                    </a>
+                    <br>
+                {% endif %}
+                {% if evidence.case %}
+                    <a href="{% url 'cases:detail' evidence.case.pk %}" class="text-decoration-none" style="color:#667eea;">
+                        <i class="fas fa-folder-open me-1"></i> {{ evidence.case.case_number }}
+                    </a>
+                {% endif %}
+                {% if not evidence.complaint and not evidence.case %}
+                    <span class="text-muted">Not linked to any complaint or case</span>
+                {% endif %}
+            </span>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="d-flex gap-3 mt-4 justify-content-center flex-wrap">
+            <a href="{% url 'evidence:list' %}" class="btn-action btn-secondary-custom">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            <a href="{% url 'evidence:download' evidence.pk %}" class="btn-action btn-download-custom">
+                <i class="fas fa-download"></i> Download
+            </a>
+            {% if user == evidence.uploaded_by or user.is_superuser %}
+            <a href="{% url 'evidence:delete' evidence.pk %}" class="btn-action btn-danger-custom">
+                <i class="fas fa-trash"></i> Delete
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            var icon = document.getElementById('darkModeIcon');
+            if (icon) icon.className = 'fas fa-sun';
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

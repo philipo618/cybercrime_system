@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cybercrime Management System</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           GLOBAL STYLES
+        ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        /* Dark Mode */
+        body.dark-mode {
+            background: #0f0e17;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .sidebar {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 100%);
+            border-right: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        body.dark-mode .sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+        
+        body.dark-mode .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.dark-mode .sidebar .nav-link.active .badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+        
+        body.dark-mode .sidebar-settings {
+            border-top-color: #2d2d44;
+        }
+        
+        body.dark-mode .settings-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        body.dark-mode .settings-item .settings-label {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .settings-item .settings-desc {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .settings-icon {
+            background: #2d2d44 !important;
+            color: #667eea !important;
+        }
+        
+        body.dark-mode .settings-icon.danger {
+            background: #3d1a1a !important;
+            color: #ff6b6b !important;
+        }
+        
+        body.dark-mode .main-content {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .header {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .header h3 {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .counter-card {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .counter-card .number {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .counter-card .label {
+            color: #a0a0b0;
+        }
+        
+        body.dark-mode .chart-card {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .chart-card .title {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .recent-table {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .recent-table table {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .recent-table table th {
+            color: #a0a0b0;
+            border-color: #2d2d44;
+        }
+        
+        body.dark-mode .recent-table table td {
+            border-color: #2d2d44;
+            color: #c0c0d0;
+        }
+        
+        body.dark-mode .activity-card {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .activity-item {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .activity-item .activity-text {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .activity-item .activity-time {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .quick-action-btn {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+            color: #c0c0d0;
+        }
+        
+        body.dark-mode .quick-action-btn:hover {
+            background: #2d2d44;
+            border-color: #667eea;
+            color: white;
+        }
+        
+        body.dark-mode .quick-action-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: white;
+        }
+        
+        body.dark-mode .user-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        body.dark-mode .search-input {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .search-input::placeholder {
+            color: #666688;
+        }
+        
+        body.dark-mode .search-input:focus {
+            border-color: #667eea;
+        }
+        
+        body.dark-mode .notification-dropdown {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+        }
+        
+        body.dark-mode .notification-item {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .notification-item .notif-text {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .notification-item .notif-time {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .sidebar-brand {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .sidebar-brand h4 {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .sidebar-brand small {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .sidebar .nav-section {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .toggle-switch {
+            background: #2d2d44;
+        }
+        
+        body.dark-mode .toggle-switch.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        body.dark-mode .delete-btn {
+            background: #2d1a1a;
+            border-color: #5a1a1a;
+            color: #ff6b6b;
+        }
+        
+        body.dark-mode .delete-btn:hover {
+            background: #3d1a1a;
+            border-color: #8a1a1a;
+            color: #ff6b6b;
+        }
+        
+        body.dark-mode .menu-btn {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        /* ==========================================
+           SCROLLBAR
+        ========================================== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        
+        /* ==========================================
+           SIDEBAR - HIDDEN BY DEFAULT
+        ========================================== */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 100vh;
+            padding: 2rem 1.2rem 4rem 1.2rem;
+            color: #2d3436;
+            position: fixed;
+            width: 290px;
+            left: -290px;
+            top: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+            border-right: 1px solid #e9ecef;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar.open {
+            left: 0;
+            box-shadow: 4px 0 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .sidebar-brand {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .sidebar-brand .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .sidebar-brand .logo:hover {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        
+        .sidebar-brand .logo i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .sidebar-brand h4 {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: #2d3436;
+        }
+        
+        .sidebar-brand small {
+            opacity: 0.6;
+            font-size: 0.65rem;
+            color: #636e72;
+        }
+        
+        /* ==========================================
+           SETTINGS IN SIDEBAR - JUU KABISA
+        ========================================== */
+        .sidebar-settings {
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 0 1rem 0;
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .sidebar-settings .settings-title {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.5;
+            font-weight: 700;
+            color: #636e72;
+            margin-bottom: 0.6rem;
+            padding-left: 1rem;
+        }
+        
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.1rem;
+        }
+        
+        .settings-item:hover {
+            background: rgba(102, 126, 234, 0.06);
+        }
+        
+        .settings-item .settings-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        
+        .settings-item .settings-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        .settings-item .settings-label {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #2d3436;
+        }
+        
+        .settings-item .settings-desc {
+            font-size: 0.6rem;
+            color: #636e72;
+        }
+        
+        .toggle-switch {
+            width: 38px;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            flex-shrink: 0;
+        }
+        
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .toggle-switch .toggle-dot {
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .toggle-switch.active .toggle-dot {
+            left: 21px;
+        }
+        
+        .delete-btn {
+            padding: 0.25rem 0.8rem;
+            border-radius: 6px;
+            border: 1.5px solid #e17055;
+            background: transparent;
+            color: #e17055;
+            font-weight: 600;
+            font-size: 0.65rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            flex-shrink: 0;
+        }
+        
+        .delete-btn:hover {
+            background: #e17055;
+            color: white;
+        }
+        
+        /* ==========================================
+           SIDEBAR NAVIGATION
+        ========================================== */
+        .sidebar .nav-section {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.5;
+            margin: 1.2rem 0 0.6rem 1rem;
+            font-weight: 700;
+            color: #636e72;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(45, 52, 54, 0.7);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(102, 126, 234, 0.08);
+            color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .sidebar .nav-link.active:hover {
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar .nav-link .badge {
+            margin-left: auto;
+            background: rgba(102, 126, 234, 0.15);
+            color: #667eea;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .sidebar .nav-link.active .badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+        
+        /* Sidebar overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+        .main-content {
+            margin-left: 0;
+            padding: 2rem 2.5rem;
+            min-height: 100vh;
+            background: #f0f2f5;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        /* ==========================================
+           HEADER
+        ========================================== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0 1.5rem 0;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #2d3436;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .menu-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+        
+        .menu-btn .icon-bars,
+        .menu-btn .icon-close {
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+        
+        .menu-btn .icon-close {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+        
+        .menu-btn.open .icon-bars {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+        
+        .menu-btn.open .icon-close {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+        
+        .header-left h3 {
+            font-weight: 700;
+            color: #2d3436;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+        
+        .header-left h3 span {
+            color: #667eea;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box .search-input {
+            padding: 0.45rem 1rem 0.45rem 2.4rem;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            background: white;
+            font-size: 0.75rem;
+            width: 180px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-box .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            width: 240px;
+        }
+        
+        .search-box .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a0b0;
+            font-size: 0.75rem;
+        }
+        
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #636e72;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-btn:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+        
+        .notification-btn .badge-dot {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 6px;
+            height: 6px;
+            background: #e17055;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        .notification-dropdown {
+            position: absolute;
+            right: 0;
+            top: 42px;
+            width: 300px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 1rem;
+            display: none;
+            z-index: 100;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+        
+        .notification-dropdown.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .notification-item {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f1f2f6;
+            display: flex;
+            gap: 0.7rem;
+            align-items: flex-start;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-item .notif-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+        }
+        
+        .notification-item .notif-text {
+            font-size: 0.75rem;
+            color: #2d3436;
+            font-weight: 500;
+        }
+        
+        .notification-item .notif-time {
+            font-size: 0.6rem;
+            color: #b2bec3;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* ==========================================
+           COUNTER CARDS
+        ========================================== */
+        .counter-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            border-left: 5px solid #667eea;
+        }
+        
+        .counter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+        }
+        
+        .counter-card .icon {
+            font-size: 1.8rem;
+            opacity: 0.06;
+            position: absolute;
+            right: 16px;
+            bottom: 12px;
+            z-index: 0;
+        }
+        
+        .counter-card .card-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .counter-card .number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            letter-spacing: -1px;
+        }
+        
+        .counter-card .label {
+            color: #636e72;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .counter-card .trend {
+            font-size: 0.6rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+        
+        .counter-card.primary { border-left-color: #667eea; }
+        .counter-card.primary .number { color: #667eea; }
+        .counter-card.success { border-left-color: #00b894; }
+        .counter-card.success .number { color: #00b894; }
+        .counter-card.warning { border-left-color: #fdcb6e; }
+        .counter-card.warning .number { color: #fdcb6e; }
+        .counter-card.danger { border-left-color: #e17055; }
+        .counter-card.danger .number { color: #e17055; }
+        .counter-card.info { border-left-color: #0984e3; }
+        .counter-card.info .number { color: #0984e3; }
+        .counter-card.purple { border-left-color: #6c5ce7; }
+        .counter-card.purple .number { color: #6c5ce7; }
+        .counter-card.pink { border-left-color: #fd79a8; }
+        .counter-card.pink .number { color: #fd79a8; }
+        .counter-card.orange { border-left-color: #e17055; }
+        .counter-card.orange .number { color: #e17055; }
+        
+        /* ==========================================
+           CHARTS
+        ========================================== */
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .chart-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .chart-card .title {
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-card .title i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+        
+        /* ==========================================
+           RECENT COMPLAINTS
+        ========================================== */
+        .recent-table {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-top: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .recent-table .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .recent-table .table-header h5 {
+            font-weight: 700;
+            color: #2d3436;
+            font-size: 0.95rem;
+        }
+        
+        .recent-table .table-header h5 i {
+            color: #667eea;
+        }
+        
+        .recent-table table th {
+            font-weight: 600;
+            color: #636e72;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #f1f2f6;
+            padding: 0.5rem 0.4rem;
+        }
+        
+        .recent-table table td {
+            padding: 0.5rem 0.4rem;
+            vertical-align: middle;
+            font-size: 0.75rem;
+            color: #2d3436;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        
+        .recent-table table tr:hover td {
+            background: rgba(102, 126, 234, 0.03);
+        }
+        
+        .badge-status {
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-pending { background: #fff3cd; color: #856404; }
+        .badge-reviewing { background: #cce5ff; color: #004085; }
+        .badge-investigating { background: #ffeaa7; color: #6c5200; }
+        .badge-resolved { background: #d4edda; color: #155724; }
+        .badge-rejected { background: #f8d7da; color: #721c24; }
+        
+        /* ==========================================
+           ACTIVITY
+        ========================================== */
+        .activity-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        
+        .activity-card .title {
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-card .title i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 0.7rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f1f2f6;
+            align-items: flex-start;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-item .activity-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.6rem;
+        }
+        
+        .activity-item .activity-text {
+            font-size: 0.75rem;
+            color: #2d3436;
+            font-weight: 500;
+        }
+        
+        .activity-item .activity-text strong {
+            color: #667eea;
+        }
+        
+        .activity-item .activity-time {
+            font-size: 0.6rem;
+            color: #b2bec3;
+        }
+        
+        /* ==========================================
+           QUICK ACTIONS
+        ========================================== */
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quick-action-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid #e9ecef;
+            background: white;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #2d3436;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .quick-action-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+        }
+        
+        .quick-action-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: white;
+        }
+        
+        .quick-action-btn.primary:hover {
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+        @media (max-width: 992px) {
+            .main-content { padding: 1.5rem; }
+            .search-box .search-input { width: 140px; }
+            .search-box .search-input:focus { width: 170px; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content { padding: 1rem; }
+            .header { flex-direction: column; align-items: stretch; }
+            .header-left h3 { font-size: 1.1rem; }
+            .header-right { flex-wrap: wrap; justify-content: space-between; }
+            .search-box .search-input { width: 120px; font-size: 0.7rem; }
+            .search-box .search-input:focus { width: 150px; }
+            .counter-card { padding: 0.8rem 1rem; }
+            .counter-card .number { font-size: 1.4rem; }
+            .notification-dropdown { width: 260px; right: -50px; }
+            .quick-actions { gap: 0.4rem; }
+            .quick-action-btn { padding: 0.35rem 0.8rem; font-size: 0.65rem; }
+            .sidebar { width: 280px; left: -280px; }
+            .sidebar.open { left: 0; }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content { padding: 0.7rem; }
+            .search-box .search-input { width: 90px; font-size: 0.65rem; }
+            .search-box .search-input:focus { width: 110px; }
+            .counter-card { padding: 0.6rem 0.8rem; }
+            .counter-card .number { font-size: 1.2rem; }
+            .quick-actions { flex-direction: column; }
+            .quick-action-btn { width: 100%; justify-content: center; }
+            .notification-dropdown { width: 240px; right: -60px; }
+            .header-left h3 { font-size: 0.9rem; }
+        }
+        
+        /* ==========================================
+           ANIMATIONS
+        ========================================== */
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .animate-fade-in:nth-child(1) { animation-delay: 0.05s; }
+        .animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
+        .animate-fade-in:nth-child(3) { animation-delay: 0.15s; }
+        .animate-fade-in:nth-child(4) { animation-delay: 0.2s; }
+        .animate-fade-in:nth-child(5) { animation-delay: 0.25s; }
+        .animate-fade-in:nth-child(6) { animation-delay: 0.3s; }
+        .animate-fade-in:nth-child(7) { animation-delay: 0.35s; }
+        .animate-fade-in:nth-child(8) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ==========================================
+    SIDEBAR OVERLAY
+    ========================================== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- ==========================================
+    SIDEBAR
+    ========================================== -->
+    <div class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h4>Cybercrime Desk</h4>
+            <small>Tanzania Police</small>
+        </div>
+        
+        <!-- ==========================================
+        SETTINGS - JUU KABISA (After Brand)
+        ========================================== -->
+        <div class="sidebar-settings">
+            <div class="settings-title"><i class="fas fa-cog me-1"></i> Settings</div>
+            
+            <!-- Dark Mode Toggle -->
+            <div class="settings-item">
+                <div class="settings-left">
+                    <div class="settings-icon" style="background:#e8f0fe;color:#667eea;">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div>
+                        <div class="settings-label">Dark Mode</div>
+                        <div class="settings-desc">Switch theme</div>
+                    </div>
+                </div>
+                <button class="toggle-switch" id="darkModeToggle" onclick="toggleDarkMode()">
+                    <span class="toggle-dot"></span>
+                </button>
+            </div>
+            
+            <!-- Delete Account -->
+            <div class="settings-item">
+                <div class="settings-left">
+                    <div class="settings-icon" style="background:#fde8e8;color:#e17055;">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <div>
+                        <div class="settings-label">Delete Account</div>
+                        <div class="settings-desc">Permanently remove</div>
+                    </div>
+                </div>
+                <button class="delete-btn" onclick="confirmDelete()">
+                    <i class="fas fa-exclamation-triangle me-1"></i> Delete
+                </button>
+            </div>
+            
+            <!-- Account Info -->
+            <div class="settings-item" style="cursor:default;">
+                <div class="settings-left">
+                    <div class="settings-icon" style="background:#e8f0fe;color:#667eea;">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div>
+                        <div class="settings-label">{{ user.username }}</div>
+                        <div class="settings-desc">{{ user.email }}</div>
+                    </div>
+                </div>
+                <span class="badge bg-primary" style="font-size:0.55rem;padding:2px 8px;">Active</span>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="nav-section">Main</div>
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="{% url 'dashboard:home' %}">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a class="nav-link" href="{% url 'complaints:list' %}">
+                <i class="fas fa-file-alt"></i> Complaints
+                <span class="badge">{{ pending_complaints }}</span>
+            </a>
+            <a class="nav-link" href="{% url 'cases:list' %}">
+                <i class="fas fa-folder-open"></i> Cases
+                <span class="badge">{{ open_cases }}</span>
+            </a>
+            <a class="nav-link" href="{% url 'officers:list' %}">
+                <i class="fas fa-user-shield"></i> Officers
+            </a>
+            <a class="nav-link" href="{% url 'evidence:list' %}">
+                <i class="fas fa-file-upload"></i> Evidence
+            </a>
+        </nav>
+        
+        <div class="nav-section">User</div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="{% url 'accounts:profile' %}">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a class="nav-link" href="{% url 'accounts:logout' %}">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+    
+    <!-- ==========================================
+    MAIN CONTENT
+    ========================================== -->
+    <div class="main-content">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars icon-bars"></i>
+                    <i class="fas fa-times icon-close"></i>
+                </button>
+                <h3>Dashboard, <span id="user-name">{{ user.username }}</span></h3>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search...">
+                </div>
+                
+                <div style="position: relative;">
+                    <button class="notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge-dot"></span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationsDropdown">
+                        <h6 style="font-weight:700; padding-bottom:0.4rem; border-bottom:1px solid #f1f2f6;font-size:0.85rem;">Notifications</h6>
+                        <div class="notification-item">
+                            <div class="notif-icon" style="background:#d4edda;color:#155724;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <div class="notif-text">Complaint #CC-2026-001 resolved</div>
+                                <div class="notif-time">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notif-icon" style="background:#fff3cd;color:#856404;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="notif-text">New complaint submitted</div>
+                                <div class="notif-time">5 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notif-icon" style="background:#cce5ff;color:#004085;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <div>
+                                <div class="notif-text">Officer assigned to case</div>
+                                <div class="notif-time">1 day ago</div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <a href="#" style="font-size:0.7rem; color:#667eea; text-decoration:none;">View all</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{% url 'accounts:profile' %}" class="user-avatar" id="user-avatar">
+                    {{ user.username|first|upper }}
+                </a>
+            </div>
+        </div>
+        
+        <!-- QUICK ACTIONS -->
+        <div class="quick-actions">
+            <a href="{% url 'complaints:create' %}" class="quick-action-btn primary">
+                <i class="fas fa-plus-circle"></i> New Complaint
+            </a>
+            <a href="{% url 'complaints:list' %}" class="quick-action-btn">
+                <i class="fas fa-search"></i> Track
+            </a>
+            <a href="{% url 'evidence:upload' %}" class="quick-action-btn">
+                <i class="fas fa-upload"></i> Upload
+            </a>
+            <a href="#" class="quick-action-btn">
+                <i class="fas fa-file-pdf"></i> Report
+            </a>
+        </div>
+        
+        <!-- COUNTER CARDS - ROW 1 -->
+        <div class="row g-4 mb-4">
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card primary">
+                    <i class="fas fa-file-alt icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-total_complaints">{{ total_complaints }}</div>
+                        <div class="label">Total Complaints</div>
+                        <div class="trend text-{% if complaint_rate >= 0 %}success{% else %}danger{% endif %}">
+                            <i class="fas fa-arrow-{% if complaint_rate >= 0 %}up{% else %}down{% endif %}"></i>
+                            {{ complaint_rate|default:"0" }}% this month
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card warning">
+                    <i class="fas fa-clock icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-pending_complaints">{{ pending_complaints }}</div>
+                        <div class="label">Pending Review</div>
+                        <div class="trend text-warning">
+                            <i class="fas fa-clock"></i> Needs attention
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card danger">
+                    <i class="fas fa-exclamation-triangle icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-investigating_complaints">{{ investigating_complaints }}</div>
+                        <div class="label">Investigating</div>
+                        <div class="trend text-danger">
+                            <i class="fas fa-flag"></i> In progress
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card success">
+                    <i class="fas fa-check-circle icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-resolved_complaints">{{ resolved_complaints }}</div>
+                        <div class="label">Resolved Cases</div>
+                        <div class="trend text-success">
+                            <i class="fas fa-check"></i> Completed
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COUNTER CARDS - ROW 2 -->
+        <div class="row g-4 mb-4">
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card info">
+                    <i class="fas fa-folder-open icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-total_cases">{{ total_cases }}</div>
+                        <div class="label">Total Cases</div>
+                        <div class="trend text-info">
+                            <i class="fas fa-folder"></i> {{ open_cases }} open
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card purple">
+                    <i class="fas fa-users icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-total_officers">{{ total_officers }}</div>
+                        <div class="label">Police Officers</div>
+                        <div class="trend text-primary">
+                            <i class="fas fa-user"></i> {{ active_officers }} active
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card pink">
+                    <i class="fas fa-file-upload icon"></i>
+                    <div class="card-content">
+                        <div class="number" id="counter-total_evidence">{{ total_evidence }}</div>
+                        <div class="label">Evidence Files</div>
+                        <div class="trend text-primary">
+                            <i class="fas fa-cloud-upload"></i> Uploaded
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="counter-card orange">
+                    <i class="fas fa-times-circle icon"></i>
+                    <div class="card-content">
+                        <div class="number">{{ rejected_complaints }}</div>
+                        <div class="label">Rejected</div>
+                        <div class="trend text-danger">
+                            <i class="fas fa-times"></i> Declined
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CHARTS + ACTIVITY -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="title">
+                        <i class="fas fa-chart-bar"></i> Monthly Complaints Overview
+                    </div>
+                    <canvas id="barChart" height="250"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-card">
+                    <div class="title">
+                        <i class="fas fa-chart-pie"></i> Status Distribution
+                    </div>
+                    <canvas id="pieChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LINE CHART + ACTIVITY -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="chart-card">
+                    <div class="title">
+                        <i class="fas fa-chart-line"></i> Weekly Complaints Trend
+                    </div>
+                    <canvas id="lineChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="activity-card">
+                    <div class="title">
+                        <i class="fas fa-bolt"></i> Recent Activity
+                    </div>
+                    {% for activity in activities %}
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background:{% if activity.color == 'primary' %}#e8f0fe;color:#667eea{% elif activity.color == 'success' %}#d4edda;color:#155724{% elif activity.color == 'warning' %}#fff3cd;color:#856404{% elif activity.color == 'info' %}#cce5ff;color:#004085{% else %}#f1f2f6;color:#636e72{% endif %};">
+                            <i class="fas {{ activity.icon }}"></i>
+                        </div>
+                        <div>
+                            <div class="activity-text">
+                                <strong>{{ activity.user }}</strong> {{ activity.action }}
+                            </div>
+                            <div class="activity-time">{{ activity.time }}</div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-3 text-muted">
+                        <i class="fas fa-inbox fa-2x d-block mb-2"></i>
+                        No recent activity
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- RECENT COMPLAINTS -->
+        <div class="recent-table">
+            <div class="table-header">
+                <h5><i class="fas fa-history"></i> Recent Complaints</h5>
+                <a href="{% url 'complaints:list' %}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;font-weight:500;font-size:0.7rem;padding:0.2rem 0.8rem;">
+                    View All <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Tracking ID</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in recent_complaints %}
+                        <tr>
+                            <td><strong>{{ complaint.tracking_id }}</strong></td>
+                            <td>{{ complaint.title|truncatechars:30 }}</td>
+                            <td>{{ complaint.get_category_display }}</td>
+                            <td>
+                                <span class="badge-status badge-{{ complaint.status }}">
+                                    {{ complaint.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ complaint.created_at|date:"M d, Y" }}</td>
+                            <td>
+                                <a href="{% url 'complaints:detail' complaint.pk %}" class="btn btn-sm btn-outline-primary" style="border-radius:6px;padding:1px 8px;font-size:0.6rem;">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-3 text-muted">
+                                <i class="fas fa-inbox fa-2x d-block mb-2"></i>
+                                No complaints submitted yet
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="text-center mt-4 text-muted" style="font-size:0.6rem;">
+            <i class="fas fa-shield-halved me-1"></i>
+            Cybercrime Management System v1.0 &bull; Tanzania Police &bull; {{ user.username }}
+        </div>
+    </div>
+    
+    <!-- ==========================================
+    JAVASCRIPT - DATA + LOGIC
+    ========================================== -->
+    
+    <!-- Chart Data -->
+<script>
+    var chartMonths = {{ months|safe }};
+    var chartComplaints = {{ monthly_complaints|safe }};
+    var chartPending = {{ monthly_pending|safe }};
+    var chartInvestigating = {{ monthly_investigating|safe }};
+    var chartResolved = {{ monthly_resolved|safe }};
+    var chartRejected = {{ monthly_rejected|safe }};
+    var chartStatusLabels = {{ status_labels|safe }};
+    var chartStatusData = {{ status_data|safe }};
+    var chartWeekdays = {{ weekdays|safe }};
+    var chartWeeklyData = {{ weekly_data|safe }};
+    
+    console.log('Chart data loaded:');
+    console.log('Months:', chartMonths);
+    console.log('Complaints:', chartComplaints);
+    console.log('Pending:', chartPending);
+    console.log('Resolved:', chartResolved);
+</script>
+    
+    <!-- ==========================================
+    JAVASCRIPT KAMILI - MENU + DARK MODE + NOTIFICATIONS
+    ========================================== -->
+    <script>
+        // ==========================================
+        // SIDEBAR TOGGLE
+        // ==========================================
+        
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            
+            if (!sidebar) return;
+            
+            sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+            if (menuBtn) menuBtn.classList.toggle('open');
+        }
+        
+        function closeSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+            if (menuBtn) menuBtn.classList.remove('open');
+        }
+        
+        // ==========================================
+        // MENU BUTTON - EVENT LISTENERS
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var menuBtn = document.getElementById('menuBtn');
+            
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleSidebar();
+                });
+                console.log('Menu button ready!');
+            }
+            
+            var overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+        });
+        
+        // ==========================================
+        // DARK MODE
+        // ==========================================
+        
+        function toggleDarkMode() {
+            var toggle = document.getElementById('darkModeToggle');
+            if (!toggle) return;
+            
+            toggle.classList.toggle('active');
+            document.body.classList.toggle('dark-mode');
+            
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode') ? 'enabled' : 'disabled');
+        }
+        
+        // Load dark mode preference
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+                var toggle = document.getElementById('darkModeToggle');
+                if (toggle) toggle.classList.add('active');
+            }
+        });
+        
+        // ==========================================
+        // NOTIFICATIONS
+        // ==========================================
+        
+        function toggleNotifications() {
+            var dropdown = document.getElementById('notificationsDropdown');
+            if (dropdown) dropdown.classList.toggle('show');
+        }
+        
+        document.addEventListener('click', function(e) {
+            var dropdown = document.getElementById('notificationsDropdown');
+            var btn = document.querySelector('.notification-btn');
+            if (dropdown && btn) {
+                if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            }
+        });
+        
+        // ==========================================
+        // DELETE ACCOUNT
+        // ==========================================
+        
+        function confirmDelete() {
+            if (confirm('⚠️ Are you sure you want to delete your account?\n\nThis cannot be undone!')) {
+                if (confirm('Final warning. Proceed?')) {
+                    alert('Account deletion request submitted. Redirecting...');
+                    window.location.href = "{% url 'accounts:logout' %}";
+                }
+            }
+        }
+        
+        console.log('All scripts loaded!');
+    </script>
+    
+    <!-- Dashboard JS - Charts -->
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

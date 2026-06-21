@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Officer - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .form-card {
+            background: rgba(26, 26, 46, 0.95);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-card .form-title {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .form-card .form-title span {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        body.dark-mode .form-card .form-subtitle {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .form-group label {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-control {
+            background: #2d2d44;
+            border-color: #3d3d5a;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        body.dark-mode .form-control::placeholder {
+            color: #666688;
+        }
+        
+        body.dark-mode .dark-toggle {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .alert-danger {
+            background: #3d1a1a;
+            color: #ff6b6b;
+        }
+        
+        body.dark-mode .alert-success {
+            background: #1a3d2a;
+            color: #00b894;
+        }
+        
+        body.dark-mode .btn-cancel {
+            border-color: #3d3d5a;
+            color: #8888aa;
+        }
+        
+        body.dark-mode .btn-cancel:hover {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-text {
+            color: #8888aa;
+        }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dark-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2d3436;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 0.3rem;
+        }
+        
+        .form-title span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .form-subtitle {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        
+        .form-group label i {
+            color: #667eea;
+            width: 18px;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            outline: none;
+        }
+        
+        .form-control::placeholder {
+            color: #b2bec3;
+        }
+        
+        select.form-control {
+            appearance: auto;
+        }
+        
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .form-check-label {
+            font-weight: 500;
+            color: #2d3436;
+            cursor: pointer;
+        }
+        
+        .form-text {
+            font-size: 0.75rem;
+            color: #636e72;
+            margin-top: 0.3rem;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-cancel {
+            padding: 14px 25px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            background: transparent;
+            color: #636e72;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-cancel:hover {
+            background: #f8f9fa;
+            color: #2d3436;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .alert i {
+            font-size: 1.2rem;
+        }
+        
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 100vh;
+            padding: 2rem 1.2rem;
+            color: #2d3436;
+            position: fixed;
+            width: 270px;
+            left: -270px;
+            top: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+            border-right: 1px solid #e9ecef;
+            box-shadow: 4px 0 30px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar.open { left: 0; box-shadow: 4px 0 40px rgba(0,0,0,0.15); }
+        
+        .sidebar-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .sidebar-brand .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+        
+        .sidebar-brand .logo i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .sidebar-brand h4 {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: #2d3436;
+        }
+        
+        .sidebar-brand small {
+            opacity: 0.6;
+            font-size: 0.65rem;
+            color: #636e72;
+        }
+        
+        .sidebar .nav-section {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.5;
+            margin: 1.2rem 0 0.6rem 1rem;
+            font-weight: 700;
+            color: #636e72;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(45,52,54,0.7);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(102,126,234,0.08);
+            color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102,126,234,0.3);
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar .nav-link .badge {
+            margin-left: auto;
+            background: rgba(102,126,234,0.15);
+            color: #667eea;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .sidebar .nav-link.active .badge {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .main-content {
+            margin-left: 270px;
+            padding: 2rem 2.5rem;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content { margin-left: 0; padding: 1.5rem; }
+            .sidebar { left: -270px; }
+            .sidebar.open { left: 0; }
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .form-card { padding: 2rem 1.5rem; }
+            .form-title { font-size: 1.4rem; }
+            .main-content { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo"><i class="fas fa-shield-halved"></i></div>
+            <h4>Cybercrime Desk</h4>
+            <small>Tanzania Police</small>
+        </div>
+        
+        <div class="nav-section">Main</div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="{% url 'dashboard:home' %}">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a class="nav-link" href="{% url 'complaints:list' %}">
+                <i class="fas fa-file-alt"></i> Complaints
+            </a>
+            <a class="nav-link" href="{% url 'cases:list' %}">
+                <i class="fas fa-folder-open"></i> Cases
+            </a>
+            <a class="nav-link active" href="{% url 'officers:list' %}">
+                <i class="fas fa-user-shield"></i> Officers
+            </a>
+            <a class="nav-link" href="{% url 'evidence:list' %}">
+                <i class="fas fa-file-upload"></i> Evidence
+            </a>
+        </nav>
+        
+        <div class="nav-section">User</div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="{% url 'accounts:profile' %}">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a class="nav-link" href="{% url 'accounts:logout' %}">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+    
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+        <div class="form-card">
+            <button class="dark-toggle" onclick="toggleDarkMode()">
+                <i class="fas fa-moon" id="darkModeIcon"></i>
+            </button>
+            
+            <h2 class="form-title">Add <span>Officer</span></h2>
+            <p class="form-subtitle">
+                <i class="fas fa-user-plus me-1"></i> Register a new police officer
+            </p>
+            
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <!-- User Account -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_username"><i class="fas fa-user"></i> Username</label>
+                            {{ form.username }}
+                            {% if form.username.errors %}
+                                <small class="text-danger">{{ form.username.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_email"><i class="fas fa-envelope"></i> Email</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <small class="text-danger">{{ form.email.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_password"><i class="fas fa-key"></i> Password</label>
+                            {{ form.password }}
+                            {% if form.password.errors %}
+                                <small class="text-danger">{{ form.password.errors }}</small>
+                            {% endif %}
+                            <div class="form-text">{{ form.password.help_text }}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_phone_number"><i class="fas fa-phone"></i> Phone Number</label>
+                            {{ form.phone_number }}
+                            {% if form.phone_number.errors %}
+                                <small class="text-danger">{{ form.phone_number.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Officer Details -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_badge_number"><i class="fas fa-id-card"></i> Badge Number</label>
+                            {{ form.badge_number }}
+                            {% if form.badge_number.errors %}
+                                <small class="text-danger">{{ form.badge_number.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_rank"><i class="fas fa-badge"></i> Rank</label>
+                            {{ form.rank }}
+                            {% if form.rank.errors %}
+                                <small class="text-danger">{{ form.rank.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_department"><i class="fas fa-building"></i> Department</label>
+                            {{ form.department }}
+                            {% if form.department.errors %}
+                                <small class="text-danger">{{ form.department.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_division"><i class="fas fa-layer-group"></i> Division</label>
+                            {{ form.division }}
+                            {% if form.division.errors %}
+                                <small class="text-danger">{{ form.division.errors }}</small>
+                            {% endif %}
+                            <div class="form-text">Optional</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_experience_years"><i class="fas fa-briefcase"></i> Experience (Years)</label>
+                            {{ form.experience_years }}
+                            {% if form.experience_years.errors %}
+                                <small class="text-danger">{{ form.experience_years.errors }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="id_profile_picture"><i class="fas fa-camera"></i> Profile Picture</label>
+                            {{ form.profile_picture }}
+                            {% if form.profile_picture.errors %}
+                                <small class="text-danger">{{ form.profile_picture.errors }}</small>
+                            {% endif %}
+                            <div class="form-text">Upload a profile picture (optional)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="form-group" style="margin-top:1.8rem;">
+                            <div class="form-check">
+                                {{ form.is_active }}
+                                <label class="form-check-label" for="id_is_active">
+                                    <i class="fas fa-check-circle me-1" style="color:#00b894;"></i> Active
+                                </label>
+                            </div>
+                            <div class="form-text">Officer will be active and available for assignment</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-user-plus me-2"></i> Add Officer
+                    </button>
+                    <a href="{% url 'officers:list' %}" class="btn-cancel">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            if (!sidebar) return;
+            sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+            if (menuBtn) menuBtn.classList.toggle('open');
+        }
+        
+        function closeSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+            if (menuBtn) menuBtn.classList.remove('open');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var menuBtn = document.getElementById('menuBtn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleSidebar();
+                });
+            }
+            var overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+        });
+        
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            var icon = document.getElementById('darkModeIcon');
+            if (icon) icon.className = 'fas fa-sun';
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

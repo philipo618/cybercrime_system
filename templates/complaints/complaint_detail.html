@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .detail-card {
+            background: rgba(26, 26, 46, 0.95);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .detail-card .detail-title {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .detail-card .detail-title span {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        body.dark-mode .detail-card .detail-subtitle {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .detail-item {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .detail-item .detail-label {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .detail-item .detail-value {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .btn-secondary-custom {
+            background: #2d2d44;
+            color: #e0e0e0;
+            border-color: #3d3d5a;
+        }
+        
+        body.dark-mode .btn-secondary-custom:hover {
+            background: #3d3d5a;
+        }
+        
+        .detail-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dark-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2d3436;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .detail-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 0.3rem;
+        }
+        
+        .detail-title span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .detail-subtitle {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .tracking-badge {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        
+        .detail-item .detail-label {
+            color: #636e72;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .detail-item .detail-label i {
+            width: 20px;
+            color: #667eea;
+        }
+        
+        .detail-item .detail-value {
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+        
+        .badge-status {
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-pending { background: #fff3cd; color: #856404; }
+        .badge-reviewing { background: #cce5ff; color: #004085; }
+        .badge-investigating { background: #ffeaa7; color: #6c5200; }
+        .badge-resolved { background: #d4edda; color: #155724; }
+        .badge-rejected { background: #f8d7da; color: #721c24; }
+        
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: #e9ecef;
+            color: #2d3436;
+        }
+        
+        .btn-secondary-custom:hover {
+            color: #2d3436;
+            background: #dde1e6;
+        }
+        
+        .btn-warning-custom {
+            background: #fdcb6e;
+            color: #2d3436;
+        }
+        
+        .btn-warning-custom:hover {
+            color: #2d3436;
+            background: #f7b731;
+        }
+        
+        .btn-danger-custom {
+            background: #e17055;
+            color: white;
+        }
+        
+        .btn-danger-custom:hover {
+            color: white;
+            background: #d63031;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .detail-card { padding: 2rem 1.5rem; }
+            .detail-title { font-size: 1.4rem; }
+            .detail-item { flex-direction: column; gap: 0.2rem; }
+            .detail-item .detail-value { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="detail-card">
+        <button class="dark-toggle" onclick="toggleDarkMode()">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+        
+        <h2 class="detail-title">Complaint <span>Details</span></h2>
+        <p class="detail-subtitle">
+            <i class="fas fa-info-circle me-1"></i> Full information about this complaint
+        </p>
+        
+        <div class="text-center">
+            <span class="tracking-badge">
+                <i class="fas fa-hashtag me-1"></i> {{ complaint.tracking_id }}
+            </span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-heading"></i> Title</span>
+            <span class="detail-value">{{ complaint.title }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-align-left"></i> Description</span>
+            <span class="detail-value" style="text-align:left;">{{ complaint.description }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-tag"></i> Category</span>
+            <span class="detail-value">{{ complaint.get_category_display }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Location</span>
+            <span class="detail-value">{{ complaint.location|default:"Not specified" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-calendar-alt"></i> Date Occurred</span>
+            <span class="detail-value">{{ complaint.date_occurred|date:"M d, Y"|default:"Not specified" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-user"></i> Submitted By</span>
+            <span class="detail-value">
+                {% if complaint.is_anonymous %}
+                    <i class="fas fa-user-secret me-1"></i> Anonymous
+                {% else %}
+                    {{ complaint.user.username }}
+                {% endif %}
+            </span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-clock"></i> Submitted On</span>
+            <span class="detail-value">{{ complaint.created_at|date:"F d, Y H:i" }}</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label"><i class="fas fa-shield-alt"></i> Status</span>
+            <span class="detail-value">
+                <span class="badge-status badge-{{ complaint.status }}">
+                    {{ complaint.get_status_display }}
+                </span>
+            </span>
+        </div>
+        
+        <div class="d-flex gap-3 mt-4 justify-content-center flex-wrap">
+            <a href="{% url 'complaints:list' %}" class="btn-action btn-secondary-custom">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+            
+            {% if user == complaint.user or user.is_superuser %}
+            <a href="{% url 'complaints:update' complaint.pk %}" class="btn-action btn-warning-custom">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+            <a href="{% url 'complaints:delete' complaint.pk %}" class="btn-action btn-danger-custom">
+                <i class="fas fa-trash"></i> Delete
+            </a>
+            {% endif %}
+            
+            {% if user.is_authenticated and user.profile.role == 'officer' or user.is_superuser %}
+            <a href="{% url 'complaints:status_update' complaint.pk %}" class="btn-action btn-primary-custom">
+                <i class="fas fa-sync-alt"></i> Update Status
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            var icon = document.getElementById('darkModeIcon');
+            if (icon) icon.className = 'fas fa-sun';
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

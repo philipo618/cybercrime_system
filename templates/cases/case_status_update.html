@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Case Status - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .status-card {
+            background: rgba(26, 26, 46, 0.95);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .status-card .status-title {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .status-card .status-title span {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        body.dark-mode .status-card .status-subtitle {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .form-group label {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-control {
+            background: #2d2d44;
+            border-color: #3d3d5a;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        body.dark-mode .dark-toggle {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .btn-cancel {
+            border-color: #3d3d5a;
+            color: #8888aa;
+        }
+        
+        body.dark-mode .btn-cancel:hover {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .current-status {
+            background: #2d2d44;
+            border-color: #3d3d5a;
+        }
+        
+        body.dark-mode .current-status .label {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .current-status .value {
+            color: #e0e0e0;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dark-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2d3436;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .status-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 0.3rem;
+        }
+        
+        .status-title span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .status-subtitle {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .case-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            background: #e8f0fe;
+            color: #667eea;
+        }
+        
+        .current-status {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+        }
+        
+        .current-status .label {
+            color: #636e72;
+            font-size: 0.85rem;
+        }
+        
+        .current-status .value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2d3436;
+            margin-top: 0.3rem;
+        }
+        
+        .badge-status {
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-open { background: #cce5ff; color: #004085; }
+        .badge-investigating { background: #ffeaa7; color: #6c5200; }
+        .badge-pending { background: #fff3cd; color: #856404; }
+        .badge-closed { background: #d4edda; color: #155724; }
+        .badge-dismissed { background: #f8d7da; color: #721c24; }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        
+        .form-group label i {
+            color: #667eea;
+            width: 18px;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            outline: none;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.4);
+        }
+        
+        .btn-cancel {
+            padding: 14px 25px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            background: transparent;
+            color: #636e72;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .btn-cancel:hover {
+            background: #f8f9fa;
+            color: #2d3436;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .alert i {
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .status-card { padding: 2rem 1.5rem; }
+            .status-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="status-card">
+        <button class="dark-toggle" onclick="toggleDarkMode()">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+        
+        <h2 class="status-title">Update <span>Status</span></h2>
+        <p class="status-subtitle">
+            <i class="fas fa-sync-alt me-1"></i> Change the status of this case
+        </p>
+        
+        <div class="text-center">
+            <span class="case-badge">
+                <i class="fas fa-hashtag me-1"></i> {{ case.case_number }}
+            </span>
+        </div>
+        
+        <div class="current-status">
+            <div class="label">Current Status</div>
+            <div class="value">
+                <span class="badge-status badge-{{ case.status }}">
+                    {{ case.get_status_display }}
+                </span>
+            </div>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_status"><i class="fas fa-shield-alt"></i> New Status</label>
+                {{ form.status }}
+                {% if form.status.errors %}
+                    <small class="text-danger">{{ form.status.errors }}</small>
+                {% endif %}
+            </div>
+            
+            <div class="d-flex gap-3 mt-4 flex-wrap">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save me-2"></i> Update Status
+                </button>
+                <a href="{% url 'cases:detail' case.pk %}" class="btn-cancel">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            var icon = document.getElementById('darkModeIcon');
+            if (icon) icon.className = 'fas fa-sun';
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

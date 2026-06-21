@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officers - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+        
+        body.dark-mode {
+            background: #0f0e17;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .sidebar {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 100%);
+            border-right: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        body.dark-mode .sidebar .nav-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+        
+        body.dark-mode .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        body.dark-mode .sidebar .nav-link.active .badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+        }
+        
+        body.dark-mode .main-content {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .header {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .header h3 {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .stat-card {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .stat-card .stat-number {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .stat-card .stat-label {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .officer-card {
+            background: #1a1a2e;
+            border: 1px solid #2d2d44;
+        }
+        
+        body.dark-mode .officer-card .officer-name {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .officer-card .officer-meta {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .officer-card .officer-footer {
+            border-top-color: #2d2d44;
+        }
+        
+        body.dark-mode .search-box .search-input {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .filter-select {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .pagination .page-link {
+            background: #1a1a2e;
+            border-color: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+        }
+        
+        body.dark-mode .menu-btn {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .user-avatar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        body.dark-mode .dark-toggle {
+            color: #e0e0e0;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #667eea; border-radius: 10px; }
+        
+        /* ==========================================
+           SIDEBAR
+        ========================================== */
+        .sidebar {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 100vh;
+            padding: 2rem 1.2rem;
+            color: #2d3436;
+            position: fixed;
+            width: 270px;
+            left: -270px;
+            top: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            overflow-y: auto;
+            border-right: 1px solid #e9ecef;
+            box-shadow: 4px 0 30px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar.open { left: 0; box-shadow: 4px 0 40px rgba(0,0,0,0.15); }
+        
+        .sidebar-brand {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .sidebar-brand .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+        
+        .sidebar-brand .logo i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .sidebar-brand h4 {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: #2d3436;
+        }
+        
+        .sidebar-brand small {
+            opacity: 0.6;
+            font-size: 0.65rem;
+            color: #636e72;
+        }
+        
+        .sidebar .nav-section {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.5;
+            margin: 1.2rem 0 0.6rem 1rem;
+            font-weight: 700;
+            color: #636e72;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(45,52,54,0.7);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin-bottom: 0.1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .sidebar .nav-link:hover {
+            background: rgba(102,126,234,0.08);
+            color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 5px 20px rgba(102,126,234,0.3);
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            font-size: 0.9rem;
+        }
+        
+        .sidebar .nav-link .badge {
+            margin-left: auto;
+            background: rgba(102,126,234,0.15);
+            color: #667eea;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .sidebar .nav-link.active .badge {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ==========================================
+           MAIN CONTENT
+        ========================================== */
+        .main-content {
+            margin-left: 270px;
+            padding: 2rem 2.5rem;
+            min-height: 100vh;
+            background: #f0f2f5;
+            transition: all 0.3s ease;
+            width: calc(100% - 270px);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0 1.5rem 0;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* ===== MENU BUTTON - IMEWEKWA IONEKANE ===== */
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #2d3436;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        /* =========================================== */
+        
+        .menu-btn:hover {
+            background: rgba(102,126,234,0.1);
+            color: #667eea;
+        }
+        
+        .menu-btn .icon-bars,
+        .menu-btn .icon-close {
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+        
+        .menu-btn .icon-close {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+        
+        .menu-btn.open .icon-bars {
+            opacity: 0;
+            transform: rotate(90deg) scale(0.5);
+        }
+        
+        .menu-btn.open .icon-close {
+            opacity: 1;
+            transform: rotate(0) scale(1);
+        }
+        
+        .header-left h3 {
+            font-weight: 700;
+            color: #2d3436;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+        
+        .header-left h3 span {
+            color: #667eea;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: #636e72;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .dark-toggle:hover {
+            background: rgba(102,126,234,0.1);
+            color: #667eea;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .user-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.3);
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 1px solid rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid #667eea;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        }
+        
+        .stat-card .stat-icon {
+            font-size: 1.5rem;
+            opacity: 0.08;
+            position: absolute;
+            right: 16px;
+            bottom: 12px;
+        }
+        
+        .stat-card .stat-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2d3436;
+            letter-spacing: -1px;
+        }
+        
+        .stat-card .stat-label {
+            color: #636e72;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .stat-card.primary { border-left-color: #667eea; }
+        .stat-card.primary .stat-number { color: #667eea; }
+        .stat-card.success { border-left-color: #00b894; }
+        .stat-card.success .stat-number { color: #00b894; }
+        .stat-card.danger { border-left-color: #e17055; }
+        .stat-card.danger .stat-number { color: #e17055; }
+        .stat-card.info { border-left-color: #0984e3; }
+        .stat-card.info .stat-number { color: #0984e3; }
+        
+        .filters-section {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+        
+        .search-box .search-input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            background: white;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-box .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+        }
+        
+        .search-box .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a0b0;
+            font-size: 0.8rem;
+        }
+        
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            background: white;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 130px;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-filter {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-filter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.3);
+        }
+        
+        .btn-reset {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            border: 2px solid #e9ecef;
+            background: transparent;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #636e72;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .btn-reset:hover {
+            background: #f8f9fa;
+            color: #2d3436;
+        }
+        
+        .officer-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            border: 1px solid rgba(0,0,0,0.04);
+            margin-bottom: 1rem;
+        }
+        
+        .officer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        }
+        
+        .officer-card .officer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .officer-card .officer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        
+        .officer-card .officer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .officer-card .officer-name {
+            font-weight: 600;
+            color: #2d3436;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .officer-card .officer-name:hover {
+            color: #667eea;
+        }
+        
+        .officer-card .officer-meta {
+            font-size: 0.75rem;
+            color: #636e72;
+        }
+        
+        .officer-card .officer-meta i {
+            width: 16px;
+            color: #667eea;
+        }
+        
+        .officer-card .officer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #f1f2f6;
+        }
+        
+        .officer-card .officer-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .officer-card .officer-actions .btn-sm {
+            padding: 0.2rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .officer-card .officer-actions .btn-sm:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-view { background: #667eea; color: white; }
+        .btn-view:hover { background: #5a6fd6; color: white; }
+        .btn-edit { background: #fdcb6e; color: #2d3436; }
+        .btn-edit:hover { background: #f7b731; color: #2d3436; }
+        .btn-delete { background: #e17055; color: white; }
+        .btn-delete:hover { background: #d63031; color: white; }
+        
+        .badge-rank {
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-inspector { background: #cce5ff; color: #004085; }
+        .badge-sergeant { background: #d4edda; color: #155724; }
+        .badge-constable { background: #fff3cd; color: #856404; }
+        .badge-corporal { background: #f8d7da; color: #721c24; }
+        .badge-senior { background: #ffeaa7; color: #6c5200; }
+        .badge-director { background: #e8d5b7; color: #5d4037; }
+        
+        .badge-status {
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .badge-active { background: #d4edda; color: #155724; }
+        .badge-inactive { background: #f8d7da; color: #721c24; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: #dcdde1;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state h5 {
+            color: #636e72;
+            font-weight: 600;
+        }
+        
+        .empty-state p {
+            color: #b2bec3;
+        }
+        
+        .pagination .page-link {
+            border-radius: 8px;
+            margin: 0 2px;
+            border: 1px solid #e9ecef;
+            color: #2d3436;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination .page-link:hover {
+            background: rgba(102,126,234,0.08);
+            color: #667eea;
+            border-color: #667eea;
+        }
+        
+        .pagination .page-item.active .page-link {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: #667eea;
+            color: white;
+        }
+        
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+        @media (max-width: 992px) {
+            .main-content { margin-left: 0; padding: 1.5rem; width: 100%; }
+            .sidebar { left: -270px; }
+            .sidebar.open { left: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content { padding: 1rem; }
+            .header { flex-direction: column; align-items: stretch; }
+            .header-left h3 { font-size: 1.1rem; }
+            .header-right { justify-content: flex-end; }
+            .filters-section { flex-direction: column; }
+            .search-box { min-width: 100%; }
+            .filter-select { width: 100%; }
+            .officer-card .officer-header { flex-direction: column; }
+            .officer-card .officer-footer { flex-direction: column; align-items: stretch; }
+            .officer-card .officer-actions { justify-content: flex-start; }
+        }
+        
+        @media (max-width: 576px) {
+            .main-content { padding: 0.7rem; }
+            .stat-card { padding: 1rem; }
+            .stat-card .stat-number { font-size: 1.2rem; }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .animate-fade-in:nth-child(1) { animation-delay: 0.05s; }
+        .animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
+        .animate-fade-in:nth-child(3) { animation-delay: 0.15s; }
+        .animate-fade-in:nth-child(4) { animation-delay: 0.2s; }
+        .animate-fade-in:nth-child(5) { animation-delay: 0.25s; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- ==========================================
+    SIDEBAR - ILIYOREKEBISHWA (With Badges)
+    ========================================== -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo"><i class="fas fa-shield-halved"></i></div>
+            <h4>Cybercrime Desk</h4>
+            <small>Tanzania Police</small>
+        </div>
+
+        <div class="nav-section">Main</div>
+        <nav class="nav flex-column">
+            <!-- Dashboard -->
+            <a class="nav-link" href="{% url 'dashboard:home' %}">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            
+            <!-- Complaints -->
+            <a class="nav-link" href="{% url 'complaints:list' %}">
+                <i class="fas fa-file-alt"></i> Complaints
+                <span class="badge">{{ total_complaints|default:"0" }}</span>
+            </a>
+            
+            <!-- Cases -->
+            <a class="nav-link" href="{% url 'cases:list' %}">
+                <i class="fas fa-folder-open"></i> Cases
+                <span class="badge">{{ total_cases|default:"0" }}</span>
+            </a>
+            
+            <!-- Officers -->
+            <a class="nav-link active" href="{% url 'officers:list' %}">
+                <i class="fas fa-user-shield"></i> Officers
+                <span class="badge">{{ total_officers|default:"0" }}</span>
+            </a>
+            
+            <!-- Evidence -->
+            <a class="nav-link" href="{% url 'evidence:list' %}">
+                <i class="fas fa-file-upload"></i> Evidence
+                <span class="badge">{{ total_evidence|default:"0" }}</span>
+            </a>
+        </nav>
+
+        <div class="nav-section">User</div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="{% url 'accounts:profile' %}">
+                <i class="fas fa-user"></i> Profile
+            </a>
+            <a class="nav-link" href="{% url 'accounts:logout' %}">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </div>
+    
+    <!-- ==========================================
+    MAIN CONTENT
+    ========================================== -->
+    <div class="main-content">
+        
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars icon-bars"></i>
+                    <i class="fas fa-times icon-close"></i>
+                </button>
+                <h3>Officers <span>Management</span></h3>
+            </div>
+            <div class="header-right">
+                <button class="dark-toggle" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon" id="darkModeIcon"></i>
+                </button>
+                <a href="{% url 'officers:create' %}" class="btn btn-primary" style="border-radius:12px;padding:0.4rem 1.2rem;font-size:0.8rem;font-weight:600;background:linear-gradient(135deg,#667eea,#764ba2);border:none;">
+                    <i class="fas fa-plus-circle me-1"></i> Add Officer
+                </a>
+                <a href="{% url 'accounts:profile' %}" class="user-avatar">
+                    {{ user.username|first|upper }}
+                </a>
+            </div>
+        </div>
+        
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="stat-card primary">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="stat-number">{{ total_officers }}</div>
+                    <div class="stat-label">Total Officers</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="stat-card success">
+                    <i class="fas fa-user-check stat-icon"></i>
+                    <div class="stat-number">{{ active_officers }}</div>
+                    <div class="stat-label">Active</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="stat-card danger">
+                    <i class="fas fa-user-slash stat-icon"></i>
+                    <div class="stat-number">{{ inactive_officers }}</div>
+                    <div class="stat-label">Inactive</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 animate-fade-in">
+                <div class="stat-card info">
+                    <i class="fas fa-percent stat-icon"></i>
+                    <div class="stat-number">{% if total_officers > 0 %}{{ active_officers|floatformat:0 }}{% else %}0{% endif %}%</div>
+                    <div class="stat-label">Active Rate</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FILTERS -->
+        <div class="filters-section">
+            <form method="GET" action="" style="display:flex;gap:1rem;flex-wrap:wrap;width:100%;">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" name="search" class="search-input" placeholder="Search officers..." value="{{ search_query }}">
+                </div>
+                <select name="status" class="filter-select" onchange="this.form.submit()">
+                    <option value="">All Status</option>
+                    <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+                    <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+                </select>
+                <select name="rank" class="filter-select" onchange="this.form.submit()">
+                    <option value="">All Ranks</option>
+                    <option value="inspector" {% if rank_filter == 'inspector' %}selected{% endif %}>Inspector</option>
+                    <option value="sergeant" {% if rank_filter == 'sergeant' %}selected{% endif %}>Sergeant</option>
+                    <option value="constable" {% if rank_filter == 'constable' %}selected{% endif %}>Constable</option>
+                    <option value="corporal" {% if rank_filter == 'corporal' %}selected{% endif %}>Corporal</option>
+                    <option value="senior" {% if rank_filter == 'senior' %}selected{% endif %}>Senior Officer</option>
+                    <option value="director" {% if rank_filter == 'director' %}selected{% endif %}>Director</option>
+                </select>
+                <button type="submit" class="btn-filter"><i class="fas fa-filter me-1"></i> Apply</button>
+                <a href="{% url 'officers:list' %}" class="btn-reset"><i class="fas fa-undo me-1"></i> Reset</a>
+            </form>
+        </div>
+        
+        <!-- OFFICER LIST -->
+        {% if officers %}
+            {% for officer in officers %}
+            <div class="officer-card animate-fade-in">
+                <div class="officer-header">
+                    <div style="display:flex;gap:1rem;align-items:center;">
+                        <div class="officer-avatar">
+                            {% if officer.profile_picture %}
+                                <img src="{{ officer.profile_picture.url }}" alt="{{ officer.user.username }}">
+                            {% else %}
+                                {{ officer.user.username|first|upper }}
+                            {% endif %}
+                        </div>
+                        <div>
+                            <a href="{% url 'officers:detail' officer.pk %}" class="officer-name">
+                                {{ officer.user.get_full_name|default:officer.user.username }}
+                            </a>
+                            <div class="officer-meta">
+                                <i class="fas fa-badge"></i> {{ officer.get_rank_display }}
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-building"></i> {{ officer.department }}
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-id-card"></i> {{ officer.badge_number }}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+                        <span class="badge-rank badge-{{ officer.rank }}">
+                            {{ officer.get_rank_display }}
+                        </span>
+                        <span class="badge-status badge-{% if officer.is_active %}active{% else %}inactive{% endif %}">
+                            {% if officer.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="officer-meta" style="margin-top:0.5rem;">
+                    <i class="fas fa-phone"></i> {{ officer.phone_number|default:"No phone" }}
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-calendar-alt"></i> Joined {{ officer.joined_at|date:"M d, Y" }}
+                    <span class="mx-2">•</span>
+                    <i class="fas fa-briefcase"></i> {{ officer.experience_years }} years
+                </div>
+                
+                <div class="officer-footer">
+                    <div class="officer-meta">
+                        <i class="fas fa-folder-open"></i> {{ officer.cases_handled }} cases handled
+                        <span class="mx-2">•</span>
+                        <i class="fas fa-check-circle"></i> {{ officer.cases_resolved }} resolved
+                        <span class="mx-2">•</span>
+                        <i class="fas fa-percent"></i> {{ officer.get_success_rate }}% success rate
+                    </div>
+                    <div class="officer-actions">
+                        <a href="{% url 'officers:detail' officer.pk %}" class="btn-sm btn-view">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="{% url 'officers:update' officer.pk %}" class="btn-sm btn-edit">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{% url 'officers:delete' officer.pk %}" class="btn-sm btn-delete">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-users-slash"></i>
+                <h5>No officers found</h5>
+                <p>There are no officers matching your criteria.</p>
+                <a href="{% url 'officers:create' %}" class="btn btn-primary" style="border-radius:12px;background:linear-gradient(135deg,#667eea,#764ba2);border:none;padding:0.6rem 1.5rem;">
+                    <i class="fas fa-plus-circle me-1"></i> Add your first officer
+                </a>
+            </div>
+        {% endif %}
+        
+        {% if officers.has_other_pages %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if officers.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ officers.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if rank_filter %}&rank={{ rank_filter }}{% endif %}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+                {% endif %}
+                
+                {% for num in officers.paginator.page_range %}
+                <li class="page-item {% if officers.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if rank_filter %}&rank={{ rank_filter }}{% endif %}">
+                        {{ num }}
+                    </a>
+                </li>
+                {% endfor %}
+                
+                {% if officers.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ officers.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if rank_filter %}&rank={{ rank_filter }}{% endif %}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        <div class="text-center mt-4 text-muted" style="font-size:0.6rem;">
+            <i class="fas fa-shield-halved me-1"></i>
+            Cybercrime Management System v1.0 &bull; Tanzania Police
+        </div>
+    </div>
+    
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            if (!sidebar) return;
+            sidebar.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('active');
+            if (menuBtn) menuBtn.classList.toggle('open');
+        }
+        
+        function closeSidebar() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebarOverlay');
+            var menuBtn = document.getElementById('menuBtn');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+            if (menuBtn) menuBtn.classList.remove('open');
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            var menuBtn = document.getElementById('menuBtn');
+            if (menuBtn) {
+                menuBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleSidebar();
+                });
+            }
+            var overlay = document.getElementById('sidebarOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', closeSidebar);
+            }
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+        });
+        
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            var icon = document.getElementById('darkModeIcon');
+            if (icon) icon.className = 'fas fa-sun';
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

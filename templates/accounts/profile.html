@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Cybercrime Management System</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== GLOBAL ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        /* Dark Mode */
+        body.dark-mode {
+            background: #0f0e17;
+        }
+        
+        body.dark-mode .profile-card {
+            background: rgba(26, 26, 46, 0.95);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .profile-card .profile-name {
+            color: #ffffff;
+        }
+        
+        body.dark-mode .profile-card .profile-role {
+            color: #a29bfe;
+        }
+        
+        body.dark-mode .profile-card .info-item {
+            border-bottom-color: #2d2d44;
+        }
+        
+        body.dark-mode .profile-card .info-label {
+            color: #8888aa;
+        }
+        
+        body.dark-mode .profile-card .info-value {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .profile-card .btn-secondary-custom {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .profile-card .btn-secondary-custom:hover {
+            background: #3d3d5a;
+        }
+        
+        body.dark-mode .dark-toggle {
+            background: #2d2d44;
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .dark-toggle:hover {
+            background: #3d3d5a;
+        }
+        
+        /* ===== PROFILE CARD ===== */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== DARK MODE TOGGLE ===== */
+        .dark-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2d3436;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .dark-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* ===== PROFILE IMAGE ===== */
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-image i {
+            font-size: 5rem;
+            color: white;
+        }
+        
+        /* ===== PROFILE NAME ===== */
+        .profile-name {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d3436;
+            margin-bottom: 0.2rem;
+        }
+        
+        .profile-role {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .profile-role i {
+            margin-right: 0.3rem;
+        }
+        
+        /* ===== INFO ITEMS ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f1f2f6;
+        }
+        
+        .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .info-label {
+            color: #636e72;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .info-label i {
+            width: 20px;
+            margin-right: 0.3rem;
+            color: #667eea;
+        }
+        
+        .info-value {
+            color: #2d3436;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        
+        .info-value .badge {
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn-action {
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-action:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary-custom {
+            background: #e9ecef;
+            color: #2d3436;
+        }
+        
+        .btn-secondary-custom:hover {
+            color: #2d3436;
+            background: #dde1e6;
+        }
+        
+        .btn-danger-custom {
+            background: #e17055;
+            color: white;
+        }
+        
+        .btn-danger-custom:hover {
+            color: white;
+            background: #d63031;
+            box-shadow: 0 10px 30px rgba(225, 112, 85, 0.4);
+        }
+        
+        .btn-success-custom {
+            background: #00b894;
+            color: white;
+        }
+        
+        .btn-success-custom:hover {
+            color: white;
+            background: #00a381;
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.4);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            .profile-card { padding: 2rem 1.5rem; }
+            .profile-image { width: 100px; height: 100px; }
+            .profile-image i { font-size: 3rem; }
+            .profile-name { font-size: 1.4rem; }
+            .info-grid { grid-template-columns: 1fr; }
+            .info-item { flex-direction: column; gap: 0.2rem; }
+            .btn-action { width: 100%; justify-content: center; }
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .animate-fade-in:nth-child(1) { animation-delay: 0.05s; }
+        .animate-fade-in:nth-child(2) { animation-delay: 0.1s; }
+        .animate-fade-in:nth-child(3) { animation-delay: 0.15s; }
+        .animate-fade-in:nth-child(4) { animation-delay: 0.2s; }
+        .animate-fade-in:nth-child(5) { animation-delay: 0.25s; }
+    </style>
+</head>
+<body>
+    
+    <div class="profile-card">
+        <!-- Dark Mode Toggle -->
+        <button class="dark-toggle" onclick="toggleDarkMode()">
+            <i class="fas fa-moon" id="darkModeIcon"></i>
+        </button>
+        
+        <!-- Profile Image -->
+        <div class="profile-image animate-fade-in">
+            {% if user.profile.profile_picture %}
+                <img src="{{ user.profile.profile_picture.url }}" alt="Profile">
+            {% else %}
+                <i class="fas fa-user"></i>
+            {% endif %}
+        </div>
+        
+        <!-- Name & Role -->
+        <h2 class="profile-name animate-fade-in">
+            {{ user.get_full_name|default:user.username }}
+        </h2>
+        <p class="profile-role animate-fade-in">
+            <i class="fas fa-badge-check"></i>
+            {{ user.profile.role|default:"Citizen"|title }}
+        </p>
+        
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <div class="info-item animate-fade-in">
+                <span class="info-label"><i class="fas fa-user"></i>Username</span>
+                <span class="info-value">@{{ user.username }}</span>
+            </div>
+            <div class="info-item animate-fade-in">
+                <span class="info-label"><i class="fas fa-envelope"></i>Email</span>
+                <span class="info-value">{{ user.email }}</span>
+            </div>
+            <div class="info-item animate-fade-in">
+                <span class="info-label"><i class="fas fa-phone"></i>Phone</span>
+                <span class="info-value">{{ user.profile.phone_number|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item animate-fade-in">
+                <span class="info-label"><i class="fas fa-building"></i>Department</span>
+                <span class="info-value">{{ user.profile.department|default:"Not specified" }}</span>
+            </div>
+            <div class="info-item animate-fade-in full-width">
+                <span class="info-label"><i class="fas fa-calendar"></i>Joined</span>
+                <span class="info-value">{{ user.date_joined|date:"F d, Y" }}</span>
+            </div>
+            <div class="info-item animate-fade-in full-width">
+                <span class="info-label"><i class="fas fa-shield-alt"></i>Status</span>
+                <span class="info-value">
+                    <span class="badge bg-success">Active</span>
+                </span>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="d-flex gap-3 mt-4 justify-content-center flex-wrap animate-fade-in">
+            <a href="{% url 'accounts:edit_profile' %}" class="btn-action btn-primary-custom">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            <a href="{% url 'dashboard:home' %}" class="btn-action btn-secondary-custom">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="{% url 'accounts:logout' %}" class="btn-action btn-danger-custom">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+        
+        <!-- Delete Account Button -->
+        <div class="text-center mt-3 animate-fade-in">
+            <a href="#" onclick="confirmDelete()" class="text-danger text-decoration-none" style="font-size:0.8rem;font-weight:500;">
+                <i class="fas fa-trash-alt me-1"></i> Delete Account
+            </a>
+        </div>
+    </div>
+    
+    <!-- ==========================================
+    JAVASCRIPT
+    ========================================== -->
+    <script>
+        // ==========================================
+        // DARK MODE TOGGLE
+        // ==========================================
+        function toggleDarkMode() {
+            var body = document.body;
+            var icon = document.getElementById('darkModeIcon');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        // Load dark mode preference
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+                var icon = document.getElementById('darkModeIcon');
+                if (icon) icon.className = 'fas fa-sun';
+            }
+        });
+        
+        // ==========================================
+        // DELETE ACCOUNT CONFIRMATION
+        // ==========================================
+        function confirmDelete() {
+            if (confirm('⚠️ Are you sure you want to delete your account?\n\nThis action cannot be undone! All your data will be permanently removed.')) {
+                if (confirm('This is your final warning. Do you really want to proceed?')) {
+                    // Submit delete form
+                    var form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = "{% url 'accounts:delete_account' %}";
+                    form.innerHTML = '{% csrf_token %}';
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
